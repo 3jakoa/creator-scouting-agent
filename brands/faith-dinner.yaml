@@ -1,0 +1,28 @@
+slug: faith-dinner
+brand_name: "TODO brand name"
+offer: >
+  TODO: the UGC Trybe offer for this brand (what the creator makes, what they get paid or receive).
+
+fit_rule: >
+  The creator publicly expresses their own Christian faith in their bio or
+  captions, e.g. Bible verses, "Jesus follower", "faith over fear", church life,
+  worship, Christian family content.
+
+country: US
+platforms: [tiktok, instagram]
+followers_min: 2000
+followers_max: 250000
+
+hashtags:
+  - christiantiktok
+  - faithoverfear
+  - christiancreator
+  - christianmom
+  - christiancouple
+  - jesuslovesyou
+  - bibleverse
+  - christianlife
+  - dinnerparty
+  - hostingtips
+
+results_per_hashtag: 50
