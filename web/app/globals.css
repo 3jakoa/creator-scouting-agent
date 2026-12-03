@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* MeetMinded app tokens, same values as growth.meetminded.com.
+   Only --brand* changes per app. Outreach = lagoon teal. */
+:root {
+  --paper: #faf9f6;
+  --surface: #fff;
+  --sunk: #f2efe9;
+  --raised: #fff;
+  --line: #e8e4dc;
+  --line-strong: #d6cfc3;
+  --ink: #1e1b17;
+  --ink-2: #5c554b;
+  --ink-3: #6f675c;
+  --hover: #f2efe9;
+  --pill: #1e1b17;
+  --pill-fg: #fff;
+  --brand: #0f766e;
+  --brand-tint: #d9f3ee;
+  --on-brand: #fff;
+  --ok: #16623c;
+  --ok-tint: #d9f1e3;
+  --warn: #845400;
+  --warn-tint: #fff0c4;
+  --danger: #b12e28;
+  --danger-tint: #ffe2de;
+  --lilac: #5a3ec2;
+  --lilac-tint: #eee8ff;
+  --sky: #1d5ba6;
+  --sky-tint: #e2eeff;
+  --sh-1: 0 1px 2px #402e1412, 0 0 0 1px #402e1405;
+  --sh-2: 0 6px 18px -6px #402e142e, 0 2px 4px #402e140d;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15130f;
+    --surface: #1d1a16;
+    --sunk: #100e0b;
+    --raised: #26221d;
+    --line: #2e2a24;
+    --line-strong: #3d3830;
+    --ink: #f6f2ea;
+    --ink-2: #bdb4a6;
+    --ink-3: #968d80;
+    --hover: #26221d;
+    --pill: #f6f2ea;
+    --pill-fg: #1e1b17;
+    --brand: #5eead4;
+    --brand-tint: #0f2e2a;
+    --on-brand: #04201c;
+    --ok: #7fd9a6;
+    --ok-tint: #132e20;
+    --warn: #ffd36e;
+    --warn-tint: #36290f;
+    --danger: #ff9e96;
+    --danger-tint: #3b1c1a;
+    --lilac: #b7a8ff;
+    --lilac-tint: #251d45;
+    --sky: #8ab8ff;
+    --sky-tint: #142a45;
+    --sh-1: 0 1px 2px #00000057, 0 0 0 1px #0000001f;
+    --sh-2: 0 6px 18px -6px #0000008c, 0 2px 4px #00000040;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15130f; --surface: #1d1a16; --sunk: #100e0b; --raised: #26221d;
+  --line: #2e2a24; --line-strong: #3d3830; --ink: #f6f2ea; --ink-2: #bdb4a6; --ink-3: #968d80;
+  --hover: #26221d; --pill: #f6f2ea; --pill-fg: #1e1b17;
+  --brand: #5eead4; --brand-tint: #0f2e2a; --on-brand: #04201c;
+  --ok: #7fd9a6; --ok-tint: #132e20; --warn: #ffd36e; --warn-tint: #36290f;
+  --danger: #ff9e96; --danger-tint: #3b1c1a; --lilac: #b7a8ff; --lilac-tint: #251d45;
+  --sky: #8ab8ff; --sky-tint: #142a45;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hover: var(--hover);
+  --color-pill: var(--pill);
+  --color-pill-fg: var(--pill-fg);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-ok: var(--ok);
+  --color-ok-tint: var(--ok-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-lilac: var(--lilac);
+  --color-lilac-tint: var(--lilac-tint);
+  --color-sky: var(--sky);
+  --color-sky-tint: var(--sky-tint);
+  --shadow-card: var(--sh-1);
+  --shadow-pop: var(--sh-2);
+  --radius-xl: 14px;
+  --radius-lg: 10px;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--sunk);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.pill {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  border-radius: 9999px; padding: 2px 8px; font-size: 13px; font-weight: 600; line-height: 20px;
+}
+.num { font-variant-numeric: tabular-nums; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }

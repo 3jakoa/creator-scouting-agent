@@ -13,10 +13,17 @@ It must stay generic: each brand is just a config file in `brands/`.
 
 | slug | brand | fit rule |
 |---|---|---|
-| `gay-men` | brand for gay men (name TBD) | creator is a gay man, USA |
-| `faith-dinner` | Christians meeting over dinner (name TBD) | creator is a practicing Christian, USA |
+| `nicetomeet` | NiceToMeet (friendships 45+), 25/day | creator says they are 45+, USA |
+| `comebelong` | ComeBelong (Christian dinners), 15/day | creator is a practicing Christian, USA |
+| `mingleo` | Mingleo (gay men 35-60), 10/day | creator is a gay man, USA |
 
-Brand names and the exact offer text are still `TODO` in the YAML files.
+The exact offer text is still `TODO` in the YAML files.
+
+## Web app
+
+`web/` is the Outreach app in the MeetMinded internal-apps style (see web/README.md).
+The daily run (`.github/workflows/daily-scout.yml`) writes to Supabase when
+`SUPABASE_URL` is set; the app reads from there.
 
 ## Hard rules
 
@@ -24,7 +31,7 @@ Brand names and the exact offer text are still `TODO` in the YAML files.
 - Outreach goes by **email**, not Instagram/TikTok DMs (automated DMs get accounts banned).
 - Every email must follow CAN-SPAM: real sender identity, physical address, a working opt-out. Honor opt-outs permanently.
 - Never contact the same creator twice for the same brand (the tracker enforces it).
-- The agent may send on its own (no per-message approval), as agreed with Jaka.
+- Nothing is sent to creators yet. Before any automatic sending, Jaka approves the exact message (Dec 3 2026 project rule).
 - Keys live in environment variables, never in code or git.
 
 ## Plan

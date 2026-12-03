@@ -10,18 +10,25 @@ import httpx
 from .config import Brand, env
 from .models import Creator
 
-APIFY = "https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
+APIFY = "https://api.apify.com/v2"
+
+# Dollars spent on Apify in this process, so each run can be logged with its cost.
+spent_usd = 0.0
 
 
 def _run_actor(actor: str, payload: dict) -> list[dict]:
-    resp = httpx.post(
-        APIFY.format(actor=actor),
-        params={"token": env("APIFY_TOKEN")},
-        json=payload,
-        timeout=600,
-    )
-    resp.raise_for_status()
-    return resp.json()
+    """Start the actor, wait for it, then read its dataset. Adds the run's cost to spent_usd."""
+    global spent_usd
+    token = {"token": env("APIFY_TOKEN")}
+    run = httpx.post(f"{APIFY}/acts/{actor}/runs", params={**token, "waitForFinish": 300}, json=payload, timeout=360)
+    run.raise_for_status()
+    data = run.json()["data"]
+    while data.get("status") in ("READY", "RUNNING"):
+        data = httpx.get(f"{APIFY}/actor-runs/{data['id']}", params={**token, "waitForFinish": 60}, timeout=90).json()["data"]
+    spent_usd += float(data.get("usageTotalUsd") or 0)
+    items = httpx.get(f"{APIFY}/datasets/{data['defaultDatasetId']}/items", params={**token, "clean": "true"}, timeout=120)
+    items.raise_for_status()
+    return items.json()
 
 
 def tiktok(brand: Brand) -> list[Creator]:

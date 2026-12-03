@@ -1,6 +1,7 @@
 # Brand config. Copy this file to add a new brand.
-slug: gay-men
-brand_name: "TODO brand name"
+slug: mingleo
+brand_name: "Mingleo"
+daily_target: 10
 offer: >
   TODO: the UGC Trybe offer for this brand (what the creator makes, what they get paid or receive).
 
@@ -8,7 +9,7 @@ offer: >
 # themselves publicly (bio, captions, videos). It never guesses.
 fit_rule: >
   The creator is a man who publicly identifies as gay (or queer/bi man) in his
-  own bio or captions, e.g. "gay", "🏳️‍🌈 he/him", "my husband and I", "#gaycouple" posted about himself.
+  own bio or captions, e.g. "gay", "🏳️‍🌈 he/him", "my husband and I", "#gaycouple" posted about himself. Prefer men 35-60.
 
 country: US
 platforms: [tiktok, instagram]
@@ -20,7 +21,8 @@ hashtags:
   - gaycouple
   - gayvlog
   - gaytiktok
-  - gayusa
+  - gayover40
+  - gayover50
   - gaydad
   - gaylifestyle
   - gaycreator

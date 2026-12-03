@@ -23,6 +23,7 @@ class Brand:
     followers_max: int = 10_000_000
     hashtags: list[str] = field(default_factory=list)
     results_per_hashtag: int = 50
+    daily_target: int = 0          # stop after this many new fits per run (0 = no cap)
 
 
 def load_brand(slug: str) -> Brand:

@@ -20,10 +20,11 @@ You decide whether a creator matches the brand's fit rule. Hard rules:
 - Count it as a fit ONLY if the creator's own bio or captions explicitly state it about themselves. Quote the exact words as evidence.
 - Never infer sexual orientation, religion or any identity from appearance, interests, hashtags they merely use, or stereotypes. Unclear means not a fit.
 - Judge whether the creator is likely US-based from explicit signals (region code, city/state in bio, US references). Unknown is allowed.
+- Note any age signal the creator gives about themselves (e.g. "56", "Gen X", "retired", "in my 30s"). Empty if none: never guess from looks.
 - Rate how good a UGC creator they look (clear, on-camera, consistent posting, brand-safe) from 1 to 5.
 
 Reply with JSON only:
-{"fit": true|false, "evidence": "exact quote or empty", "us_based": "yes"|"no"|"unknown", "ugc_quality": 1-5, "content_summary": "one sentence on what they post", "personal_hook": "one specific thing from their content to mention in outreach"}"""
+{"fit": true|false, "evidence": "exact quote or empty", "us_based": "yes"|"no"|"unknown", "ugc_quality": 1-5, "age_signal": "short quote or empty", "content_summary": "one sentence on what they post", "personal_hook": "one specific thing from their content to mention in outreach"}"""
 
 _client: anthropic.Anthropic | None = None
 
@@ -43,6 +44,7 @@ class FitResult:
     ugc_quality: int
     content_summary: str
     personal_hook: str
+    age_signal: str = ""
 
     @property
     def score(self) -> int:
@@ -80,4 +82,5 @@ Recent captions:
         ugc_quality=int(data.get("ugc_quality", 1)),
         content_summary=data.get("content_summary", ""),
         personal_hook=data.get("personal_hook", ""),
+        age_signal=data.get("age_signal", ""),
     )
