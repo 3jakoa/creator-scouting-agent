@@ -1,12 +1,13 @@
-slug: faith-dinner
-brand_name: "TODO brand name"
+slug: comebelong
+brand_name: "ComeBelong"
+daily_target: 15
 offer: >
   TODO: the UGC Trybe offer for this brand (what the creator makes, what they get paid or receive).
 
 fit_rule: >
   The creator publicly expresses their own Christian faith in their bio or
   captions, e.g. Bible verses, "Jesus follower", "faith over fear", church life,
-  worship, Christian family content.
+  worship, Christian family content. Prefer creators who look or say they are 35+.
 
 country: US
 platforms: [tiktok, instagram]
@@ -19,10 +20,10 @@ hashtags:
   - christiancreator
   - christianmom
   - christiancouple
-  - jesuslovesyou
-  - bibleverse
   - christianlife
-  - dinnerparty
+  - christianwomen
+  - bibleverse
   - hostingtips
+  - dinnerparty
 
 results_per_hashtag: 50

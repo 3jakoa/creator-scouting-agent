@@ -1,0 +1,31 @@
+# NiceToMeet: dinners for making friends after 45. Buyers are 55% women.
+slug: nicetomeet
+brand_name: "NiceToMeet"
+daily_target: 25
+offer: >
+  TODO: the UGC Trybe offer for NiceToMeet (talking-head videos about making
+  friends after 45; $25 per approved video + 5% of ad spend).
+
+fit_rule: >
+  The creator says in their own bio or captions that they are 45 or older
+  (an age, "Gen X", "empty nester", "retired", "grandma/grandpa", "over 50")
+  and makes talking-to-camera videos. Unclear age means not a fit.
+
+country: US
+platforms: [tiktok, instagram]
+followers_min: 2000
+followers_max: 250000
+
+hashtags:
+  - over50
+  - genx
+  - emptynester
+  - over50andfabulous
+  - ugcover40
+  - midlifewomen
+  - retiredlife
+  - grandmasoftiktok
+  - ugccreator50plus
+  - fiftyandfabulous
+
+results_per_hashtag: 50
